@@ -49,3 +49,10 @@ Every task is done only when all of these are true. Do not stop before.
 - Production-ready. No TODO comments, no stubbed functions, no `any` types, no "Lorem Ipsum", no dead buttons. 
 - Every control does something. It should look like a high-end product a real company shipped, not a template. 
 - If you hit an error, read it and fix it - do not work around it by deleting the feature.
+
+## Git Workflow
+
+- **Syncing with `main`:** Always fetch from `main` and rebase feature branches onto `origin/main`.
+- Never merge `main` into a feature branch.
+- **Pushing rebased branches:** If a feature branch has already been pushed to the remote, push updates using `--force-with-lease` pinned to the exact remote commit SHA you inspected.
+
