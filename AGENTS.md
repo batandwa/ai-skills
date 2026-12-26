@@ -14,10 +14,10 @@ AI Agents Guide
   - Where a new decision goes.
 - `docs/adr/index.md`
   - List and links of all ADR docs present in the directory.
-- `docs/tasks/releases.md`
-  - List and links of all task docs in the directory.
-- `docs/tasks/`
-  - Releases and task specs.
+- `docs/tasks/index.md`
+  - Releases, with list and links of all task docs.
+- `docs/tasks/details/`
+  - Task specs for all releases, one file per task.
 - `docs/architecture.md`
   - Current structure, stack, data flow or schema.
 
