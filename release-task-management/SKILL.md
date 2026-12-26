@@ -12,31 +12,30 @@ Governs how tasks and releases are created, planned, executed, and verified insi
 
 ```
 docs/tasks/
-├── releases.md          # master roadmap and release index
-├── v1.0.0/              # one directory per release
-│   ├── slug-of-task.md
-│   └── another-task.md
-└── v1.1.0/
-    └── ...
+├── index.md             # master roadmap and release index
+└── details/             # every task file, for all releases
+    ├── slug-of-task.md
+    └── another-task.md
 ```
 
-- Slugs are kebab-case, derived from the task title, and are the task's only identifier. Refer to other tasks by slug, never by number.
-- A task file lives in the directory of the release it is listed under in `releases.md`. Always keep the two in step.
+- Slugs are kebab-case, derived from the task title, and are the task's only identifier. Refer to other tasks by slug, never by number. Slugs are unique across all releases.
+- All task files live flat in `details/`. Never create per-release directories.
+- A task's release is recorded only by the section it is listed under in `index.md`. Never repeat it in the task file or its filename.
 
 ## 2. File Schemas
 
-### A. Release Index (`docs/tasks/releases.md`)
+### A. Release Index (`docs/tasks/index.md`)
 
 ```markdown
 # Release Roadmap
 
 ## Release v1.0.0
 
-- [x] [User authentication setup](v1.0.0/auth-setup.md)
-- [ ] [Stripe integration](v1.0.0/stripe-integration.md)
-- [~] [Search indexing](v1.0.0/search-indexing.md)
-- [!] [Billing emails](v1.0.0/billing-emails.md)
-- [-] [Analytics integration](v1.0.0/analytics-integration.md)
+- [x] [User authentication setup](details/auth-setup.md)
+- [ ] [Stripe integration](details/stripe-integration.md)
+- [~] [Search indexing](details/search-indexing.md)
+- [!] [Billing emails](details/billing-emails.md)
+- [-] [Analytics integration](details/analytics-integration.md)
 - [ ] Audit log export - admins cannot get an audit trail out of the app
 ```
 
@@ -58,7 +57,7 @@ Record states only in the checkbox. Never append state to the title (e.g. "(draf
 
 Order within a release is priority: the first pending entry is the next to pick up. Place new entries by priority, not at the end by default.
 
-### B. Task File (`docs/tasks/v<X.Y.Z>/<slug>.md`)
+### B. Task File (`docs/tasks/details/<slug>.md`)
 
 ```markdown
 # Task: [Title]
@@ -96,24 +95,24 @@ Order within a release is priority: the first pending entry is the next to pick 
 
 ### Workflow 1: Adding an Unplanned Task
 
-1. Identify the target release. Ask if unknown; otherwise infer from `releases.md`.
-2. Add the title to that release section in `releases.md` as `[ ]`, with no link, at the position matching its priority. Append ` - <problem>` when the problem is known in one line.
-3. If the problem is already known, create `docs/tasks/v<X.Y.Z>/<slug>.md` with only **Purpose & Motivation** filled, turn the entry into a link, and mark it `[!]` in the same change. Record anything to decide when planning under **Notes**. Never leave a file unlinked or a link without a file.
+1. Identify the target release. Ask if unknown; otherwise infer from `index.md`.
+2. Add the title to that release section in `index.md` as `[ ]`, with no link, at the position matching its priority. Append ` - <problem>` when the problem is known in one line.
+3. If the problem is already known, create `docs/tasks/details/<slug>.md` with only **Purpose & Motivation** filled, turn the entry into a link, and mark it `[!]` in the same change. Record anything to decide when planning under **Notes**. Never leave a file unlinked or a link without a file.
 
 ### Workflow 2: Planning a Task
 
-1. Locate the entry in `releases.md`. Create the task file and release directory if missing.
+1. Locate the entry in `index.md`. Create the task file in `details/` if missing.
 2. Interrogate problem context, constraints, and desired outcomes with the user. Use a grilling/interview skill if one is installed. If asked to draft without interrogating, or the user is unavailable, draft anyway and mark the entry `[!]`.
 3. Read the project's domain docs (e.g. `CONTEXT.md`, ADRs, architecture doc) and use their terms. Flag conflicts instead of silently diverging.
 4. Fill all three sections per the schema. List prerequisite tasks by slug under **Dependencies**. Work through every item in **Notes**: fold each settled decision into Sections 2 or 3 and remove it from Notes. Keep only items that stay open on purpose, stating why.
-5. Ensure the `releases.md` entry links to the file.
+5. Ensure the `index.md` entry links to the file.
 6. Set the entry to `[ ]` only once the user has been interrogated and has agreed the spec. Otherwise it stays `[!]`.
 
 To clear an existing `[!]`: walk the user through the drafted spec and its **Notes**, interrogate every decision they did not make themselves, update the file, then set `[ ]`.
 
 ### Workflow 3: Executing a Task
 
-1. If the entry is `[!]`, stop - run the interrogation in Workflow 2 first. Mark the entry `[~]` in `releases.md`. If it is already `[~]`, stop and ask - someone else has it. Read the task file and every task listed under its **Dependencies**.
+1. If the entry is `[!]`, stop - run the interrogation in Workflow 2 first. Mark the entry `[~]` in `index.md`. If it is already `[~]`, stop and ask - someone else has it. Read the task file and every task listed under its **Dependencies**.
 2. If a dependency is pending or deferred, stop and report it before writing code.
 3. Implement strictly within **Implementation Details**.
 4. Do not scope-creep: no changes to **Purpose** and no features outside **Acceptance Criteria** without explicit approval. If the spec turns out wrong, report it and propose an edit.
@@ -123,17 +122,17 @@ To clear an existing `[!]`: walk the user through the drafted spec and its **Not
 1. **Verify:** run the project's test, lint, type check, and build commands, as defined in its agent instructions. If they are not defined, ask.
 2. **Check off criteria:** mark each criterion `[x]` only after verifying it against the code or a command result.
 3. **Promote durable decisions:** anything in the task file that must outlive the task - domain terms, architectural patterns, schema, hard-to-reverse choices - goes into the project's domain docs (glossary, architecture doc, ADR). Task files are history, not the source of truth.
-4. **Update the index:** mark the entry `[x]` in `releases.md` only when every criterion is `[x]`. If work stops unfinished, set it back to `[ ]`.
+4. **Update the index:** mark the entry `[x]` in `index.md` only when every criterion is `[x]`. If work stops unfinished, set it back to `[ ]`.
 5. **Report:** short summary of criteria met and the verification command results.
 
 ### Workflow 5: Deferring or Moving a Task
 
 - **Defer within a release:** mark the entry `[-]`. Keep the file. Check other task files that list it under **Dependencies** and report every one now blocked or needing a spec change.
-- **Move to another release:** `git mv` the file to the new release directory, move the entry in `releases.md` to its priority position, and update the link.
+- **Move to another release:** move the entry in `index.md` to its priority position under the new release. The task file and its link stay unchanged.
 
 ### Workflow 6: Starting and Closing a Release
 
-- **Start:** add a `## Release v<X.Y.Z>` section to `releases.md` in version order. Create the directory when its first task file is created.
+- **Start:** add a `## Release v<X.Y.Z>` section to `index.md` in version order.
 - **Close:** a release is closed when every entry is `[x]` or `[-]`. Before closing:
   1. No entry may be `[!]`, `[ ]` or `[~]`. Finish it, defer it, or move it to a later release (Workflow 5).
   2. For each `[-]` entry, decide with the user: keep it deferred in this release as history, or move it to a later release.
@@ -144,7 +143,7 @@ To clear an existing `[!]`: walk the user through the drafted spec and its **Not
 ### Allowed
 
 - Creating, reading, and modifying files under `docs/tasks/`.
-- Moving task files between release directories with `git mv`.
+- Moving entries between releases in `index.md`.
 - Checking off criteria after actual implementation and verification.
 
 ### Forbidden
@@ -154,6 +153,6 @@ To clear an existing `[!]`: walk the user through the drafted spec and its **Not
 - **NEVER** pick up an entry marked `[~]` by someone else.
 - **NEVER** execute an entry marked `[!]`, or clear `[!]` without interrogating the user.
 - **NEVER** edit a task's **Purpose & Motivation** during execution unless asked.
-- **NEVER** leave a task file unregistered in `releases.md`, or a link pointing to a missing file.
+- **NEVER** leave a task file unregistered in `index.md`, or a link pointing to a missing file.
 - **NEVER** store scratchpads or logs in `docs/tasks/`. Notes go only in a task file's **Notes** section.
 - **NEVER** implement something listed only in **Notes**.
