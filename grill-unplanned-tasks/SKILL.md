@@ -24,8 +24,8 @@ Examples: no args = auto, 4 in parallel, merged into local `main`. `nomerge` = s
 ## Locate the project
 
 1. Read the project's `AGENTS.md` or `CLAUDE.md`. Use its "Project Docs" section for these paths:
-   - Release index (default `docs/tasks/releases.md`)
-   - Task directory (default `docs/tasks/`)
+   - Release index (default `docs/tasks/index.md`)
+   - Task directory (default `docs/tasks/details/`)
    - Domain glossary (default `docs/context.md`, or `CONTEXT.md`)
    - Architecture doc (default `docs/architecture.md`)
    - ADR directory and index (default `docs/adr/`, `docs/adr/index.md`)
@@ -73,9 +73,9 @@ Runs only with `auto`.
 3. **Dispatch.** One sub-agent per task, each in its own worktree with `isolation: "worktree"`. Each sub-agent:
    - runs the Per session steps for its task only,
    - edits only its task file and, if needed, the glossary or an ADR file,
-   - does not edit `releases.md`,
+   - does not edit the release index (`index.md`),
    - commits on its own branch and returns: branch name, `cleared` or `stopped`, the accepted decisions list, and any stop reason.
-4. **Integrate.** The parent merges each returned branch into the integration branch in index order. On a conflict in a glossary or ADR file, stop the batch and report it. Then the parent updates `releases.md`:
+4. **Integrate.** The parent merges each returned branch into the integration branch in index order. On a conflict in a glossary or ADR file, stop the batch and report it. Then the parent updates the release index (`index.md`):
    - `cleared` tasks become `[ ]`, linked to their file,
    - `stopped` tasks stay `[!]`.
 5. **Next batch.** Repeat until no eligible `[!]` task remains or a batch fails.
