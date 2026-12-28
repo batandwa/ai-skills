@@ -65,7 +65,7 @@ Score each candidate on a 1-10 scale across key dimensions:
 | Uniqueness | 1x | Low collision risk with existing general tools |
 | Usability | 1x | Easy to say, type, and use across media |
 
-Calculate weighted totals and rank descending.
+Calculate each final score as the sum of (score x weight) divided by 8 (the sum of the weights), rounded to one decimal. This gives a score out of 10. Rank descending.
 
 ## Step 4 - Present Results
 
