@@ -50,9 +50,33 @@ Generate 15-25 candidate names per batch using a mix of strategies:
 3. Brandable and memorable
 4. Unique enough to stand out in web searches
 5. Avoid overly generic terms (e.g., App, Tool, Manager, System)
-6. Avoid obvious trademark collisions with major platforms
+6. Avoid trademark and product name collisions; verify with the web search in Step 3
 
-## Step 3 - Score and Rank Candidates
+## Step 3 - Check for Name Collisions
+
+Shortlist the 5-8 strongest candidates from the batch, or all of them if the batch is small. Run web searches for each shortlisted name before scoring.
+
+Check for:
+
+1. **Same name:** existing products, companies, or libraries with an identical or near-identical name (spelling variants, sound-alikes, added prefix or suffix). Example queries: `"<name>" software`, `"<name>" app`, `"<name>" github`.
+2. **Same function:** existing products that do the same or a similar thing as the project concept and share the name or a close variant. Example query: `"<name>" <project category or core purpose>`.
+
+Record hits per candidate: product name, what it does, URL, and match type (same name, near name, same function).
+
+Apply the results:
+
+| Finding | Action |
+|---|---|
+| Same name, same product category | Drop the candidate |
+| Near-identical name, or same name in a different category | Flag it, reduce its Uniqueness score, and note the hit in the Step 5 Cons column |
+| No relevant hits | Keep it, and state that no collision was found in web search |
+
+- If drops leave fewer than 5 candidates, shortlist and search replacements from the batch.
+- Mark names that were not searched as "not checked" in the Cons column. Do not make an unchecked name the top recommendation when search is available.
+- If web search is unavailable, tell the user and mark every name "not checked". Do not claim a name is free from memory alone.
+- A clean search is not trademark clearance. Tell the user to run a trademark search before committing to a name.
+
+## Step 4 - Score and Rank Candidates
 
 Score each candidate on a 1-10 scale across key dimensions:
 
@@ -62,12 +86,12 @@ Score each candidate on a 1-10 scale across key dimensions:
 | Brevity | 1.5x | Concise, clean visual footprint |
 | Spellability | 1x | Phonetically obvious spelling |
 | Brandability | 1.5x | Feels like a distinct product identity |
-| Uniqueness | 1x | Low collision risk with existing general tools |
+| Uniqueness | 1x | Low collision risk based on Step 3 search results; reduce for each near-clash |
 | Usability | 1x | Easy to say, type, and use across media |
 
 Calculate each final score as the sum of (score x weight) divided by 8 (the sum of the weights), rounded to one decimal. This gives a score out of 10. Rank descending.
 
-## Step 4 - Present Results
+## Step 5 - Present Results
 
 Output a markdown table:
 
@@ -84,7 +108,7 @@ Present top candidate overview:
 
 ---
 
-## Step 5 - Iterate Based on User Feedback
+## Step 6 - Iterate Based on User Feedback
 
 If the user rejects the batch or requests more options (e.g., "nah", "too generic", "more", "try again"):
 
@@ -95,12 +119,13 @@ If the user rejects the batch or requests more options (e.g., "nah", "too generi
    - "Too long" -> restrict to 3-5 letter options
    - "Not professional" -> shift to clean, minimal, serious names
 3. Generate a new batch of 10-20 candidates using shifted strategies.
-4. Score and present the new candidates, explaining why they fit the shifted direction.
+4. Run the Step 3 collision check on the new batch, then score and present the candidates, explaining why they fit the shifted direction.
 5. Repeat until user explicitly approves a final name.
 
 ## Checklist Before Completing
 - [ ] Summarized concept intake purely from user input (no workspace/file dependencies)
 - [ ] Provided a structured candidate list across multiple strategies
+- [ ] Ran web searches on shortlisted candidates, dropped direct clashes, and noted other hits in Cons
 - [ ] Scored candidates using the weighted framework
 - [ ] Highlighted top recommendations
 - [ ] Iterated based on explicit user feedback until approved
