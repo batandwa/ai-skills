@@ -28,11 +28,24 @@ Pick the mode from the request. If it is unclear, ask.
 
 ## Step 1 - Define the Project Concept
 
-Gather context according to the mode:
+Use whatever context the current tool makes available, in every mode. This skill may run in a coding agent, a chat app, or a notebook tool, so do not assume any one kind of context exists.
 
-- **New:** the project does not exist yet, so do not look for local files, repositories, or workspace artifacts. Use only the user's prompt or a brief conversation.
-- **Rename, or Evaluate for an existing project:** read the README, package manifest, and docs in the workspace if available, then confirm the findings with the user. Do not modify any files.
-- **Evaluate for a project that does not exist yet:** same as New.
+Possible sources:
+
+- The current conversation and attached files
+- Other chats in the same project, workspace, or notebook
+- Notebook sources, project knowledge, notes, and project instructions
+- Saved memory about the project
+- Repository files such as the README, package manifest, and docs
+
+Rules:
+
+- Check available context before asking questions. Ask the user only for what is missing or contradictory.
+- Use only material about the project being named. A workspace may hold unrelated projects; if it is unclear which one applies, ask.
+- Look for names already considered, rejected, or liked, and the reasons given. Do not propose rejected names again unless the user asks.
+- If sources conflict, prefer the user's current message, then the most recent source.
+- Treat context as read-only. Do not modify any files, notes, or sources.
+- If no context is available, work from the user's prompt and a brief conversation. Do not claim to have read sources you cannot access.
 
 ### Concept Analysis Checklist
 
@@ -50,7 +63,7 @@ For Rename, also capture:
 
 State whether the name should fit the competitor naming pattern or stand out from it, and why.
 
-Summarize findings in a brief intake note before generating or evaluating candidates.
+Summarize findings in a brief intake note before generating or evaluating candidates. State which sources the findings came from so the user can correct them.
 
 ## Step 2 - Generate Naming Candidates
 
@@ -151,7 +164,8 @@ If the user rejects the batch or requests more options (e.g., "nah", "too generi
 
 ## Checklist Before Completing
 - [ ] Picked the correct mode (New, Rename, Evaluate)
-- [ ] Summarized concept intake, using workspace files only for an existing project
+- [ ] Checked available context (chats, notebook or project sources, files) before asking questions
+- [ ] Summarized concept intake and named the sources used
 - [ ] Provided a structured candidate list across multiple strategies (New and Rename)
 - [ ] Ran web searches on shortlisted candidates, dropped direct clashes (marked them in Evaluate), and noted other hits in Cons
 - [ ] Scored candidates using the weighted framework
