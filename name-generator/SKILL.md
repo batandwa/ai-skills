@@ -79,12 +79,14 @@ Generate 15-25 candidate names per batch using a mix of strategies:
 | Category + modifier | Fastquery, Tinyrouter | Specific & descriptive |
 | Classical / Roots | Astra, Chrono, Nexus | Latin/Greek root foundations |
 
+The examples only illustrate each strategy. Several are already common names, so do not propose them as candidates.
+
 ### Naming Guidelines
 
 1. Short: ideally 3-8 characters, max 14
 2. Pronounceable and easy to spell phonetically
 3. Brandable and memorable
-4. Unique enough to stand out in web searches
+4. Unique enough to stand out in web searches, and not already common in other fields
 5. Avoid overly generic terms (e.g., App, Tool, Manager, System)
 6. Avoid trademark and product name collisions; verify with the web search in Step 3
 
@@ -96,8 +98,15 @@ Check for:
 
 1. **Same name:** existing products, companies, or libraries with an identical or near-identical name (spelling variants, sound-alikes, added prefix or suffix). Example queries: `"<name>" software`, `"<name>" app`, `"<name>" github`.
 2. **Same function:** existing products that do the same or a similar thing as the project concept and share the name or a close variant. Example query: `"<name>" <project category or core purpose>`.
+3. **Crowding:** how many unrelated products, companies, or libraries in any field already use the name. Search the name alone, without a category: `"<name>"`, `"<name>" company`. Count distinct users of the name seen in the results, not total result counts, which are unreliable.
 
-Record hits per candidate: product name, what it does, URL, and match type (same name, near name, same function).
+Record hits per candidate: product name, what it does, URL, and match type (same name, near name, same function). Also record a crowding level:
+
+| Crowding | Distinct users of the name found, any field |
+|---|---|
+| Low | 0-1 |
+| Medium | 2-4 |
+| High | 5 or more |
 
 Apply the results:
 
@@ -105,11 +114,12 @@ Apply the results:
 |---|---|
 | Same name, same product category | Drop the candidate |
 | Near-identical name, or same name in a different category | Flag it, reduce its Uniqueness score, and note the hit in the Step 5 Cons column |
+| High crowding, even with no hit in the same category | Limit Uniqueness to 1-3, note "crowded name" with examples in the Step 5 Cons column, and do not make it the top recommendation |
 | No relevant hits | Keep it, and state that no collision was found in web search |
 
 - In Evaluate mode, do not drop a name the user supplied. Keep it in the results, mark it "direct clash" in the Cons column, and do not make it the top recommendation.
 - In Rename mode, ignore hits that are the user's own project.
-- In New and Rename modes, if drops leave fewer than 5 candidates, shortlist and search replacements from the batch.
+- In New and Rename modes, if fewer than 5 candidates remain that are neither dropped nor highly crowded, shortlist and search replacements from the batch.
 - Mark names that were not searched as "not checked" in the Cons column. Do not make an unchecked name the top recommendation when search is available.
 - If web search is unavailable, tell the user and mark every name "not checked". Do not claim a name is free from memory alone.
 - A clean search is not trademark clearance. Tell the user to run a trademark search before committing to a name.
@@ -124,7 +134,7 @@ Score each candidate on a 1-10 scale across key dimensions:
 | Brevity | 1.5x | Concise, clean visual footprint |
 | Spellability | 1x | Phonetically obvious spelling |
 | Brandability | 1.5x | Feels like a distinct product identity |
-| Uniqueness | 1x | Low collision risk based on Step 3 search results; reduce for each near-clash |
+| Uniqueness | 1x | Rarely used in any field, based on Step 3 search results. Low crowding 8-10, medium 4-7, high 1-3; reduce further for each near-clash |
 | Usability | 1x | Easy to say, type, and use across media |
 
 Calculate each final score as the sum of (score x weight) divided by 8 (the sum of the weights), rounded to one decimal. This gives a score out of 10. Rank descending.
@@ -167,7 +177,7 @@ If the user rejects the batch or requests more options (e.g., "nah", "too generi
 - [ ] Checked available context (chats, notebook or project sources, files) before asking questions
 - [ ] Summarized concept intake and named the sources used
 - [ ] Provided a structured candidate list across multiple strategies (New and Rename)
-- [ ] Ran web searches on shortlisted candidates, dropped direct clashes (marked them in Evaluate), and noted other hits in Cons
+- [ ] Ran web searches on shortlisted candidates, recorded crowding across all fields, dropped direct clashes (marked them in Evaluate), and noted other hits in Cons
 - [ ] Scored candidates using the weighted framework
 - [ ] Highlighted top recommendations
 - [ ] Iterated based on explicit user feedback until approved
